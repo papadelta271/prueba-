@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Access</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #080d18;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+.login {
+    width: 350px;
+    padding: 35px;
+    background: #111b2e;
+    border: 1px solid #263b5e;
+    border-radius: 16px;
+    box-shadow: 0 0 35px #0066ff22;
+}
+h2 { text-align: center; }
+p { color: #91a4c2; text-align: center; }
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #304565;
+    border-radius: 7px;
+    background: #091323;
+    color: white;
+}
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #1769ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover { background: #3981ff; }
+#message {
+    color: #ff7777;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<div class="login">
+    <h2>🔐 Secure Access</h2>
+    <p>Identifícate para continuar</p>
+
+    <form id="loginForm">
+        <input id="user" placeholder="Usuario" required>
+        <input id="pass" type="password"
+               placeholder="Contraseña" required>
+        <button type="submit">INICIAR SESIÓN</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener(
+    "submit", function(event) {
+        event.preventDefault();
+
+        const user = document.getElementById("user").value;
+        const pass = document.getElementById("pass").value;
+
+        // Desafío de laboratorio: credenciales de prueba.
+        if (user === "admin" && pass === "demo123") {
+
+            const win = window.open("", "_blank");
+
+            if (win) {
+                win.document.write(`
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                <meta charset="UTF-8">
+                <title>Desafío completado</title>
+                <style>
+                    body {
+                        background:#080d18;
+                        color:white;
+                        font-family:Arial;
+                        display:grid;
+                        place-items:center;
+                        min-height:100vh;
+                        text-align:center;
+                    }
+                    .box {
+                        padding:40px;
+                        background:#111b2e;
+                        border-radius:20px;
+                        border:1px solid #1769ff;
+                    }
+                    h1 {color:#42ffad;}
+                </style>
+                </head>
+                <body>
+                    <div class="box">
+                        <h1>🎉 ¡FELICIDADES!</h1>
+                        <h2>Desafío completado</h2>
+                        <p>Has superado correctamente
+                        la prueba del laboratorio.</p>
+                        <h1>🏆</h1>
+                    </div>
+                </body>
+                </html>
+                `);
+                win.document.close();
+            }
+
+        } else {
+            document.getElementById("message").textContent =
+                "Acceso denegado. Inténtalo de nuevo.";
+        }
+    }
+);
+</script>
+</body>
+</html>
